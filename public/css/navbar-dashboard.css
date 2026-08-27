@@ -1,0 +1,254 @@
+/* ──────────────────────────────────────────────────────────
+   NAVBAR DASHBOARD STYLES
+   ────────────────────────────────────────────────────────── */
+
+:root {
+  --blue:       #0039A6;
+  --blue-dark:  #001F6D;
+  --blue-light: #D6E4FF;
+  --white:      #FFFFFF;
+  --off-white:  #F4F6FB;
+  --gray:       #8A9AB5;
+  --gray-light: #E8EDF7;
+  --black:      #080C14;
+  --red-light:  #FEE2E2;
+  --red:        #B91C1C;
+  --green-light: #E8F5E9;
+  --green:      #2E7D32;
+  --accent:     #4DA3FF;
+  --font-head:  'Barlow Condensed', sans-serif;
+  --font-body:  'Outfit', sans-serif;
+}
+
+/* Navbar Container */
+#navbar {
+  background: var(--white);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+#navbar > div {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.navbar-logo {
+    margin-right: auto;
+}
+
+.navbar-user {
+    margin-left: auto;
+}
+
+.navbar-logo span {
+  color: var(--accent);
+}
+
+/* User Menu Container */
+
+
+.navbar-user-info {
+  text-align: right;
+}
+
+.navbar-user-name {
+  font-weight: 600;
+  color: var(--black);
+  margin: 0;
+}
+
+.navbar-user-role {
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin: 0;
+}
+
+.navbar-user-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.navbar-user-badge.admin {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.navbar-user-badge.user {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+/* Avatar Button */
+.navbar-avatar-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.navbar-avatar-btn:hover {
+  transform: scale(1.05);
+}
+
+.navbar-avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dropdown Menu */
+.navbar-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  width: 280px;
+  overflow: hidden;
+}
+
+.navbar-dropdown-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.navbar-dropdown-header p {
+  margin: 0;
+  color: var(--black);
+}
+
+.navbar-dropdown-header p:first-child {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.navbar-dropdown-header p:last-child {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+/* Dropdown Menu Items */
+.navbar-dropdown-items {
+  padding: 0;
+}
+
+.navbar-dropdown-link {
+  display: block;
+  padding: 10px 20px;
+  color: var(--black);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s;
+  font-family: var(--font-body);
+}
+
+.navbar-dropdown-link:hover {
+  background: var(--off-white);
+}
+
+.navbar-dropdown-link.admin-link {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.navbar-dropdown-link.admin-link:hover {
+  background: var(--blue-light);
+}
+
+.navbar-dropdown-link.logout {
+  color: var(--red);
+}
+
+.navbar-dropdown-link.logout:hover {
+  background: var(--red-light);
+}
+
+/* Dropdown Separator */
+.navbar-dropdown-separator {
+  border-top: 1px solid var(--gray-light);
+  margin: 4px 0;
+}
+
+.navbar-dropdown-section-title {
+  padding: 10px 20px 8px 20px;
+  font-size: 0.75rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* Auth/Guest Buttons */
+.navbar-auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.navbar-login-btn {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: background 0.2s;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-family: var(--font-body);
+}
+
+.navbar-login-btn:hover {
+  background: var(--blue-light);
+}
+
+.navbar-register-btn {
+  background: var(--blue);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: background 0.2s;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.navbar-register-btn:hover {
+  background: var(--blue-dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #navbar {
+    padding: 12px 15px;
+  }
+
+  #navbar > div {
+    gap: 10px;
+  }
+
+  .navbar-dropdown {
+    width: calc(100vw - 40px) !important;
+    right: -20px !important;
+  }
+}
+

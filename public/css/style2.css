@@ -1,0 +1,254 @@
+/* ============================================================
+   VeloStudio — Jetstream Auth Components CSS
+   Agregar en: resources/css/app.css  (o public/css/app.css)
+   ============================================================ */
+
+/* ── LAYOUT DOS COLUMNAS ── */
+.auth-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* ── PANEL IZQUIERDO: MARCA ── */
+.auth-brand {
+    background: #001F6D;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+.auth-brand::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(77,163,255,0.13) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+}
+.auth-brand::after {
+    content: '';
+    position: absolute; bottom: 0; right: 0;
+    width: 60%; height: 60%;
+    background: radial-gradient(ellipse at bottom right, rgba(0,81,212,0.3), transparent 70%);
+    pointer-events: none;
+}
+.brand-logo-link {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: .75rem;
+    text-decoration: none;
+}
+.brand-logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 900;
+    text-transform: uppercase; letter-spacing: .04em;
+    color: #FFFFFF;
+}
+.brand-logo-text span { color: #4DA3FF; }
+
+.brand-center {
+    position: relative; z-index: 1;
+    flex: 1;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 2rem 0;
+}
+.brand-eyebrow {
+    font-size: .72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .22em;
+    color: #4DA3FF; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+}
+.brand-eyebrow::before {
+    content: ''; display: block;
+    width: 24px; height: 2px; background: #4DA3FF;
+}
+.brand-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    font-weight: 900; line-height: .92;
+    text-transform: uppercase; color: #FFFFFF;
+    margin-bottom: 1.5rem;
+}
+.brand-headline em { font-style: normal; color: #4DA3FF; display: block; }
+.brand-desc {
+    font-size: .95rem; font-weight: 300;
+    color: rgba(255,255,255,.6); line-height: 1.7;
+    max-width: 340px;
+}
+.brand-bike-svg {
+    position: absolute; bottom: -20px; right: -40px;
+    width: 360px; opacity: .08; pointer-events: none;
+}
+.brand-footer { position: relative; z-index: 1; }
+.brand-stats  { display: flex; gap: 2rem; }
+.brand-stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: #4DA3FF; line-height: 1;
+}
+.brand-stat-label {
+    font-size: .68rem; text-transform: uppercase;
+    letter-spacing: .14em; color: rgba(255,255,255,.4);
+    margin-top: 2px;
+}
+
+/* ── PANEL DERECHO: FORMULARIO ── */
+.auth-form-panel {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 3rem 2rem;
+    background: #F4F6FB;
+}
+.auth-card {
+    width: 100%; max-width: 420px;
+    background: #FFFFFF; border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 32px rgba(0,57,166,.08);
+}
+.auth-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    text-transform: uppercase; color: #080C14;
+    margin-bottom: .4rem;
+}
+.auth-card-sub {
+    font-size: .88rem; color: #8A9AB5;
+    margin-bottom: 2rem; line-height: 1.5;
+}
+
+/* ── COMPONENTE: x-jet-label ── */
+.jet-label {
+    display: block;
+    font-size: .78rem; font-weight: 600;
+    color: #3A4A6B;
+    margin-bottom: .4rem;
+    text-transform: uppercase; letter-spacing: .08em;
+}
+
+/* ── COMPONENTE: x-jet-input ── */
+.jet-input {
+    width: 100%;
+    padding: .75rem 1rem;
+    border: 1.5px solid #DDE3F0;
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: .95rem;
+    color: #080C14; background: #F8FAFF;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.jet-input:focus {
+    border-color: #0051D4;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(0,81,212,.1);
+}
+.jet-input[disabled] {
+    background: #EEF1F8; color: #8A9AB5; cursor: not-allowed;
+}
+
+/* ── COMPONENTE: x-jet-input-error ── */
+.jet-input-error {
+    font-size: .76rem; color: #D84040; margin-top: .3rem;
+    display: block;
+}
+
+/* ── COMPONENTE: x-jet-validation-errors ── */
+.jet-validation-errors {
+    background: #FEE2E2; border: 1px solid #FCA5A5;
+    border-radius: 8px; padding: .8rem 1rem;
+    margin-bottom: 1.2rem;
+}
+.jet-validation-errors__title {
+    font-size: .82rem; font-weight: 600; color: #B91C1C;
+    margin-bottom: .4rem;
+}
+.jet-validation-errors__list {
+    padding-left: 1.2rem; font-size: .82rem; color: #B91C1C;
+}
+.jet-validation-errors__list li { margin-bottom: .2rem; }
+
+/* ── COMPONENTE: x-jet-button ── */
+.jet-button {
+    background: #0039A6; color: #FFFFFF;
+    font-family: 'Outfit', sans-serif;
+    font-size: .92rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .12em;
+    padding: .9rem 1.8rem;
+    border: none; border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.jet-button:hover {
+    background: #0051D4;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0,57,166,.25);
+}
+.jet-button:active { transform: translateY(0); box-shadow: none; }
+/* Modificador full-width para auth */
+.jet-button--full, .jet-button.jet-button--full {
+    width: 100%;
+    margin-bottom: 1.4rem;
+}
+
+/* ── COMPONENTE: x-jet-checkbox ── */
+.jet-checkbox {
+    width: 16px; height: 16px;
+    accent-color: #0039A6;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* ── AGRUPADOR DE CAMPO ── */
+.jet-field { margin-bottom: 1.2rem; }
+
+/* ── RECUÉRDAME + LINK ── */
+.jet-extras {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.5rem; flex-wrap: wrap; gap: .5rem;
+}
+.jet-remember {
+    display: flex; align-items: center; gap: .5rem;
+    font-size: .85rem; color: #8A9AB5; cursor: pointer;
+}
+
+/* ── TÉRMINOS ── */
+.jet-terms {
+    display: flex; align-items: flex-start; gap: .6rem;
+    font-size: .82rem; color: #8A9AB5; cursor: pointer;
+}
+.jet-terms .jet-checkbox { margin-top: 2px; flex-shrink: 0; }
+
+/* ── LINKS ── */
+.jet-link {
+    font-size: .85rem; color: #0051D4; font-weight: 500;
+    text-decoration: none; transition: color .2s;
+}
+.jet-link:hover { color: #0039A6; text-decoration: underline; }
+
+/* ── SWITCH LOGIN / REGISTER ── */
+.jet-switch {
+    text-align: center; font-size: .88rem; color: #8A9AB5;
+}
+.jet-switch a {
+    color: #0039A6; font-weight: 600;
+    text-decoration: none; transition: color .2s;
+}
+.jet-switch a:hover { color: #0051D4; text-decoration: underline; }
+
+/* ── SESSION STATUS ── */
+.jet-session-status {
+    background: #E8F5E9; border: 1px solid #A5D6A7;
+    border-radius: 8px; padding: .75rem 1rem;
+    font-size: .85rem; color: #2E7D32;
+    margin-bottom: 1.2rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .auth-wrapper { grid-template-columns: 1fr; }
+    .auth-brand   { display: none; }
+    .auth-form-panel { padding: 2rem 1rem; min-height: 100vh; }
+    .auth-card { padding: 2rem 1.5rem; }
+}
